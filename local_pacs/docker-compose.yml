@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  orthanc:
+    image: jodogne/orthanc-plugins  # 또는 your custom image: my-orthanc
+    container_name: orthanc-custom
+    ports:
+      - "8042:8042"  # HTTP REST API
+      # - "4242:4242"  # DICOM C-STORE
+    volumes:
+      - ./orthanc_data:/var/lib/orthanc/db  # Orthanc 데이터 저장
+      # - ./11orthanc.json:/etc/orthanc/orthanc.json ## local pacs 설정파일 사용
+    environment:
+      ORTHANC__Name: "Orthanc Server"
+      ORTHANC__HttpServerEnabled: true
+      ORTHANC__HttpPort: 8042
+      ORTHANC__DicomPort: 4242
+      ORTHANC__AuthenticationEnabled: false
+      ORTHANC__DeleteEnabled: true
+      ORTHANC__RemoteAccessAllowed: true
+      # ORTHANC__RegisteredUsers: |
+      #   {
+      #     "orthanc": "orthanc"
+      #   }

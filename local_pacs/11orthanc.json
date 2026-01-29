@@ -1,0 +1,21 @@
+{
+  "Name": "Orthanc Server",
+  "StorageDirectory": "/var/lib/orthanc/db",
+  "IndexDirectory": "/var/lib/orthanc/db",
+  "Plugins": [
+    "/usr/share/orthanc/plugins"
+  ],
+  "DicomAet": "ORTHANC",
+  "DicomPort": 4242,
+  "HttpPort": 8042,
+  "HttpServerEnabled": true,
+  "RemoteAccessAllowed": true,
+  "AuthenticationEnabled": false,
+  "RegisteredUsers": {
+    "orthanc": "orthanc"
+  },
+  "DicomModalities": {
+    "SELF": ["ORTHANC", "localhost", 4242],
+    "RECEIVER": ["RECEIVER", "host.docker.internal", 11112]
+  }
+}
